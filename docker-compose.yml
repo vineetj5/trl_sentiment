@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  dpo-app:
+    build: .
+    container_name: dpo-app
+    ports:
+      - "8501:8501"
+    volumes:
+      # Mount the trained DPO model directory
+      - ./gpt2-sentiment-dpo:/app/gpt2-sentiment-dpo:ro
+      # Mount the dataset CSV
+      - ./Tweets.csv:/app/Tweets.csv:ro
